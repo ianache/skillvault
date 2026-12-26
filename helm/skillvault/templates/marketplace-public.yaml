@@ -1,0 +1,111 @@
+{{- if .Values.marketplacePublic.enabled }}
+{{- $name := .Values.marketplacePublic.name }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    app.kubernetes.io/part-of: skillvault
+    app: {{ $name }}
+    experiment: C04
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ $name }}
+  template:
+    metadata:
+      labels:
+        app: {{ $name }}
+    spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: public-mirror
+          image: {{ .Values.marketplacePublic.image }}
+          command: ["sh", "-c"]
+          args:
+            - |
+              apk add -q --no-cache git git-daemon >/dev/null
+              SRC=/tmp/src/source.git
+              SERVE=/tmp/repos/marketplace-public.git
+              mkdir -p /tmp/src /tmp/repos
+              [ -d $SRC ] || git clone -q --mirror "$SOURCE_URL" $SRC
+              [ -d $SERVE ] || git init -q --bare $SERVE
+              (while true; do
+                 git --git-dir $SRC fetch -q --prune origin || echo "source fetch failed $(date -u +%FT%TZ)"
+                 sleep 300
+               done) &
+              (python3 -u /pin/pin_public.py --source $SRC --serve $SERVE \
+                 --current-url "$CURRENT_URL" --interval 300) &
+              exec python3 -u /cgi/serve.py
+          env:
+            - name: CURRENT_URL
+              value: {{ .Values.marketplacePublic.currentUrl | quote }}
+            - name: SOURCE_URL
+              value: {{ .Values.marketplacePublic.sourceUrl | quote }}
+          ports:
+            - containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: {cpu: 10m, memory: 64Mi}
+            limits: {cpu: 300m, memory: 256Mi}
+          volumeMounts:
+            - name: cgi
+              mountPath: /cgi
+              readOnly: true
+            - name: pin
+              mountPath: /pin
+              readOnly: true
+      volumes:
+        - name: cgi
+          configMap:
+            name: {{ $name }}-cgi
+        - name: pin
+          configMap:
+            name: {{ $name }}-pin
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels:
+    app.kubernetes.io/part-of: skillvault
+spec:
+  type: ClusterIP
+  selector:
+    app: {{ $name }}
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $name }}
+  labels:
+    app.kubernetes.io/part-of: skillvault
+  annotations:
+    cert-manager.io/cluster-issuer: {{ .Values.marketplacePublic.clusterIssuer }}
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  tls:
+    - hosts: [{{ .Values.marketplacePublic.host }}]
+      secretName: {{ $name }}-tls
+  rules:
+    - host: {{ .Values.marketplacePublic.host }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $name }}
+                port:
+                  number: 80
+{{- end }}

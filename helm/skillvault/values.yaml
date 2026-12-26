@@ -134,3 +134,14 @@ affinity: {}
 serviceAccount:
   create: false
   name: ""
+
+# Espejo público de skillcatalog anclado al release aprobado (C04).
+# Parte de la chart: se despliega junto con skillvault.
+marketplacePublic:
+  enabled: false
+  name: marketplace-public
+  image: python:3.12-alpine
+  host: ""
+  clusterIssuer: letsencrypt-production
+  currentUrl: ""
+  sourceUrl: ""

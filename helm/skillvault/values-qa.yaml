@@ -51,3 +51,11 @@ resources:
 nodeSelector: {}
 
 tolerations: []
+marketplacePublic:
+  enabled: true
+  name: marketplace-public
+  image: python:3.12-alpine
+  host: mkt-public.qa.comsatel.com.pe
+  clusterIssuer: letsencrypt-production
+  currentUrl: https://skillvault.qa.comsatel.com.pe/api/marketplace/public/current
+  sourceUrl: http://skillcatalog-mirror/git/skillcatalog.git
