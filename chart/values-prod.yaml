@@ -1,5 +1,5 @@
 # Override para producción con BD externa (RDS, Cloud SQL, etc.)
-# Uso: helm install skillvault ./helm/skillvault -f helm/skillvault/values-prod.yaml \
+# Uso: helm install skillvault ./chart -f chart/values-prod.yaml \
 #        --set auth.secret=$AUTH_SECRET \
 #        --set auth.keycloak.secret=$AUTH_KEYCLOAK_SECRET \
 #        --set externalDatabaseUrl=$DATABASE_URL

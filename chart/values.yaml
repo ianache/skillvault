@@ -86,6 +86,11 @@ mysql:
 # Formato: mysql://user:password@host:3306/dbname
 externalDatabaseUrl: ""
 
+# Secret existente en el mismo namespace con la clave GL_TOKEN (token de GitLab
+# para sincronizar skillcatalog, C04). Vacío = no se inyecta la variable.
+gitlabSync:
+  secretName: ""
+
 # ── Recursos de la app ─────────────────────────────────────────────────────────
 resources:
   requests:
@@ -129,3 +134,14 @@ affinity: {}
 serviceAccount:
   create: false
   name: ""
+
+# Espejo público de skillcatalog anclado al release aprobado (C04).
+# Parte de la chart: se despliega junto con skillvault.
+marketplacePublic:
+  enabled: false
+  name: marketplace-public
+  image: python:3.12-alpine
+  host: ""
+  clusterIssuer: letsencrypt-production
+  currentUrl: ""
+  sourceUrl: ""
