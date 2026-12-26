@@ -80,7 +80,7 @@ Generar diagramas interactivos (HTML) de arquitectura, flujos de datos, modelos 
 
 `src/lib/db/index.ts` picks the driver at runtime purely from `DATABASE_URL`'s prefix (`mysql://`/`mysql2://` → mysql2 + `drizzle-orm/mysql2`; otherwise → `@libsql/client` + `drizzle-orm/libsql`, defaulting to local `skills-vault.db`). Both branches expose the same `{ execute, transaction, close }` client shape, and most of the app queries through this raw `client.execute(sql, args)` wrapper rather than the Drizzle query builder, specifically so the same SQL strings work against either dialect.
 
-Migrations are **not** `drizzle-kit generate`/`migrate` — they're hand-written idempotent TS scripts (`CREATE TABLE IF NOT EXISTS`, `ALTER TABLE ... ADD COLUMN` wrapped in try/catch) run directly via `tsx`, always in dialect pairs (e.g. `migrate-review-workflow.ts` + `migrate-review-workflow-mysql.ts`). Local dev defaults to SQLite; production runs MySQL (see `docker-compose.yml`, `helm/skillvault/`). When adding a table, follow this pattern rather than reaching for drizzle-kit.
+Migrations are **not** `drizzle-kit generate`/`migrate` — they're hand-written idempotent TS scripts (`CREATE TABLE IF NOT EXISTS`, `ALTER TABLE ... ADD COLUMN` wrapped in try/catch) run directly via `tsx`, always in dialect pairs (e.g. `migrate-review-workflow.ts` + `migrate-review-workflow-mysql.ts`). Local dev defaults to SQLite; production runs MySQL (see `docker-compose.yml`, `chart/`). When adding a table, follow this pattern rather than reaching for drizzle-kit.
 
 ### Review/approval workflow (`src/lib/review/`)
 

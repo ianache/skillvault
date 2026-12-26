@@ -30,6 +30,7 @@ COPY --from=builder /app/.next/static ./.next/static
 # Migration scripts need tsx + source files
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=builder /app/src/lib/db ./src/lib/db
+COPY --from=builder /app/src/lib/marketplace ./src/lib/marketplace
 COPY --from=builder /app/tsconfig.json ./
 
 # entrypoint runs migrations then starts the app

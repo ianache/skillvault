@@ -1,5 +1,5 @@
 # Override para desarrollo local (kind / minikube)
-# Uso: helm install skillvault ./helm/skillvault -f helm/skillvault/values-dev.yaml --set auth.secret=xxx --set auth.keycloak.secret=xxx
+# Uso: helm install skillvault ./chart -f chart/values-dev.yaml --set auth.secret=xxx --set auth.keycloak.secret=xxx
 
 image:
   repository: comsatel/skillvault

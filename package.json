@@ -1,6 +1,6 @@
 {
     "name": "02-skills-portal",
-    "version": "0.9.0",
+    "version": "0.10.0",
     "private": true,
     "packageManager": "pnpm@9.15.9",
     "scripts": {
@@ -13,6 +13,8 @@
         "migrate:mysql": "tsx src/lib/db/migrate-mysql-init.ts",
         "migrate:review-workflow": "tsx src/lib/db/migrate-review-workflow.ts",
         "migrate:review-workflow:mysql": "tsx src/lib/db/migrate-review-workflow-mysql.ts",
+        "migrate:marketplace-releases": "tsx src/lib/db/migrate-marketplace-releases.ts",
+        "migrate:marketplace-releases:mysql": "tsx src/lib/db/migrate-marketplace-releases-mysql.ts",
         "migrate:users": "tsx src/lib/db/migrate-users.ts",
         "migrate:users:mysql": "tsx src/lib/db/migrate-users-mysql.ts",
         "migrate:skill-ratings": "tsx src/lib/db/migrate-skill-ratings.ts",
@@ -24,8 +26,9 @@
         "migrate:packages:mysql": "tsx src/lib/db/migrate-packages-mysql.ts",
         "storybook": "storybook dev -p 6006",
         "build-storybook": "storybook build",
-        "test": "pnpm run test:review",
-        "test:review": "tsx --test src/lib/review/*.test.ts"
+        "test": "pnpm run test:review && pnpm run test:marketplace",
+        "test:review": "tsx --test src/lib/review/*.test.ts",
+        "test:marketplace": "tsx --test src/lib/marketplace/*.test.ts"
     },
     "dependencies": {
         "@codemirror/commands": "^6.10.4",

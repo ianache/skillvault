@@ -11,6 +11,7 @@ src/lib/db/migrate-users-mysql.ts
 src/lib/db/migrate-skill-ratings-mysql.ts
 src/lib/db/migrate-skill-version-files-mysql.ts
 src/lib/db/migrate-packages-mysql.ts
+src/lib/db/migrate-marketplace-releases-mysql.ts
 "
 
 run_mysql_migrations() {
