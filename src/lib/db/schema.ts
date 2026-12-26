@@ -229,3 +229,19 @@ export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
 export type SkillRating = typeof skillRatings.$inferSelect;
 export type NewSkillRating = typeof skillRatings.$inferInsert;
+
+// Releases del marketplace público (C04). DDL en src/lib/marketplace/releases-ddl.ts.
+export const marketplaceReleases = sqliteTable("marketplace_releases", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  channel: text("channel").notNull().default("public"),
+  tag: text("tag").notNull(),
+  commitSha: text("commit_sha").notNull(),
+  status: text("status").notNull().default("pending"),
+  proposedById: text("proposed_by_id").notNull(),
+  proposedByHandle: text("proposed_by_handle"),
+  decidedById: text("decided_by_id"),
+  decidedByHandle: text("decided_by_handle"),
+  decisionComment: text("decision_comment"),
+  createdAt: integer("created_at").notNull(),
+  decidedAt: integer("decided_at"),
+});

@@ -105,6 +105,13 @@ spec:
                 secretKeyRef:
                   name: {{ include "skillvault.fullname" . }}
                   key: AUTH_KEYCLOAK_SECRET
+            {{- if .Values.gitlabSync.secretName }}
+            - name: GL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.gitlabSync.secretName }}
+                  key: GL_TOKEN
+            {{- end }}
           {{- with .Values.livenessProbe }}
           livenessProbe:
             {{- toYaml . | nindent 12 }}
